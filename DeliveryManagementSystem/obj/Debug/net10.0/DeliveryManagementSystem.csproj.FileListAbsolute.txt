@@ -1,0 +1,14 @@
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\bin\Debug\net10.0\DeliveryManagementSystem.exe
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\bin\Debug\net10.0\DeliveryManagementSystem.deps.json
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\bin\Debug\net10.0\DeliveryManagementSystem.runtimeconfig.json
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\bin\Debug\net10.0\DeliveryManagementSystem.dll
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\bin\Debug\net10.0\DeliveryManagementSystem.pdb
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.AssemblyInfoInputs.cache
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.AssemblyInfo.cs
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.csproj.CoreCompileInputs.cache
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.dll
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\refint\DeliveryManagementSystem.dll
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.pdb
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\DeliveryManagementSystem.genruntimeconfig.cache
+C:\Users\hp\DeliveryManagementSystem\DeliveryManagementSystem\obj\Debug\net10.0\ref\DeliveryManagementSystem.dll
