@@ -9,12 +9,12 @@ namespace DeliveryManagementSystem
     {
         private string _TrackingCode;
         private string _Description;
-        private double _Weight;
+        private decimal _Weight;
         private decimal _DeliveryFee;
         private DeliveryAddress _Destination;
 
         public Shipment(string trackingCode, string description,
-            double weight, decimal deliveryFee, DeliveryAddress destination)
+            decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
             this._TrackingCode = trackingCode;
             this._Description = description;
@@ -44,7 +44,7 @@ namespace DeliveryManagementSystem
                 }            }
 
         }
-        public double Weight         
+        public decimal Weight         
         {
             get
             {
@@ -75,7 +75,7 @@ namespace DeliveryManagementSystem
             set { this._Destination = value; }
         }
 
-        public decimal EstimatedCost
+        public  virtual decimal EstimatedCost
         {
             get
             {
