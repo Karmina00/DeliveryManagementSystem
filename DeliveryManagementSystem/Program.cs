@@ -4,44 +4,39 @@ namespace DeliveryManagementSystem
 {
     internal class Program
     {
-        #region q1
-        //deffrenece between class and struct?
+        #region Q1
+        //What is the difference between Method Overloading and Method Overriding?
+        //method overloading is when you have multiple methods with the same name but different parameters in the same class.
+        //Method overriding is when a subclass provides a specific implementation of a method that is already defined in its superclass.
 
-
-        //class is reference type and struct is value type
-        //struct is stored in stack and class is stored in heap
-        //struct copies the values when assigned to another variable and
-        //class copies the reference when assigned to another variable
-
-        //b -- Why are classes more suitable than structs for large applications?
-
-
-        //classes are more suitable than structs for large applications because classes can have methods, properties, and events,
-        //while structs can only have fields and methods.
+        //What is the difference between Static Binding and Dynamic Binding?
+        //Static binding
+        //when the method called is determined at compile time,
+        //while dynamic binding 
+        //the method called is determined at runtime.
         #endregion
 
+        #region Q2
+        //What is the purpose of the sealed keyword when applied to a class?
+        //The sealed keyword is used to prevent a class from being inherited.
 
-        #region q2
-        //a-Which class is the parent class?
-        //Shipment -- parent 
+        //What is the difference between a sealed class and a sealed method
+        //A sealed class cannot be inherited, while a sealed method can be overridden in a derived class
+        //but cannot be further overridden in any subclass.
 
-        //b) Which class is the child class?
-        //expressShipment -- child
-
-        //c) What members are inherited by ExpressShipment?
-        //trackingcode
-
-        //d) Why is inheritance better than duplicating the same code in multiple classes?
-        //reduces code duplication, and makes the code easier to maintain and modify
-
-
-
+        //Can a sealed method be overridden? Why?
+        //no
+        // cannot be further overridden in any subclass.
         #endregion
 
 
         static void Main(string[] args)
         {
+            Console.WriteLine("Delivery Center \n");
+            Driver driver1 = new Driver(1, "Ahmed", "0101234444");
             DeliveryAddress Address1 = new DeliveryAddress("Giza", "ElGiza Street", 12);
+            DeliveryAddress Address2 = new DeliveryAddress("Cairo", "Elm3ady Street", 8);
+            //Console.WriteLine(driver2);
 
             //Console.WriteLine(Address1.city);
             //Console.WriteLine(Address1.street);
@@ -50,7 +45,7 @@ namespace DeliveryManagementSystem
             //Console.WriteLine(Address1.GetFullAddress());
 
 
-            DeliveryAddress Address2 = new DeliveryAddress("Cairo", "Elm3ady Street", 8);
+
             //Address2 = Address1;
             //Address2.buildingNumber = 20;
             //Address2.street = "sea street";
@@ -64,17 +59,93 @@ namespace DeliveryManagementSystem
             //Console.WriteLine($"After Copy: {Address2}");
             //Address1 not changing
 
-            StandardShipment standardShipment = new StandardShipment(
-              "SH-101","Laptop",  3, 100m, Address1 );
-            DeliveryCenter center = new DeliveryCenter("Giza Center");
-            center.AddShipment(standardShipment);
-            ExpressShipment expressShipment = new ExpressShipment(
-                    "SH-102", "Phone",2, 100m, Address2, 30m );
+            StandardShipment standardShipment1 =
+            new StandardShipment(
+            "SH001",
+            "Laptop",
+             3,
+             80m,
+            Address1);
 
-            center.AddShipment(expressShipment);
+            DeliveryCenter center = new DeliveryCenter("Giza Center", driver1);
+            center.AddShipment(standardShipment1);
 
 
+            ExpressShipment expressShipment2 =
+            new ExpressShipment(
+            "SH002",
+            "Mobile Phone",
+             2,
+            60m,
+            Address2,
+            30m);
+            center.AddShipment(expressShipment2);
+
+
+
+            InternationalShipment internationalShipment =
+            new InternationalShipment(
+           "SH003",
+           "Television",
+            8,
+           120m,
+          Address1,
+          "Germany",
+          100m);
+            center.AddShipment(internationalShipment);
+
+            Shipment[] shipments = { standardShipment1, expressShipment2, internationalShipment };
             center.PrintAllShipments();
+
+            Console.WriteLine("Printing Using DeliveryHelper \n");
+
+            DeliveryHelper.PrintShipmentDetails(standardShipment1);
+            DeliveryHelper.PrintShipmentDetails(expressShipment2);
+            DeliveryHelper.PrintShipmentDetails(internationalShipment);
+
+            Console.WriteLine("Updating Weight\n");
+
+            Console.WriteLine($"Original Weight : {standardShipment1.Weight} KG");
+
+            standardShipment1.UpdateWeight(5);
+
+            Console.WriteLine($"Updated Weight : {standardShipment1.Weight} KG");
+
+            expressShipment2.UpdateWeight(4, 3.5m);
+            Console.WriteLine($"Updated Weight After Packing : {standardShipment1.Weight} KG");
+
+
+
+            Console.WriteLine("Printing Using Shipment[]\n");
+
+            foreach (Shipment shipment in shipments)
+            {
+                shipment.PrintShipment();
+            }
+
+            CompletedShipment completedShipment =
+            new CompletedShipment(
+           "SH004",
+          "Tablet",
+           2,
+          100m,
+          Address2);
+
+            PriorityInternationalShipment priorityShipment =
+            new PriorityInternationalShipment(
+           "SH005",
+           "Laptop",
+            5,
+            200m,
+           Address1,
+          "Germany",
+          70m);
+
+            Console.WriteLine(
+                priorityShipment.GenerateCustomsReport());
+
+
+
 
         }
 

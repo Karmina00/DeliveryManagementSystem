@@ -6,13 +6,15 @@ namespace DeliveryManagementSystem
 {
     internal class DeliveryCenter
     {
+        public Driver Driver { get; set; }
         private Shipment?[] _Shipments;
 
         public string CenterName { get; set; }
 
-        public DeliveryCenter(string centerName)
+        public DeliveryCenter(string centerName , Driver driver)
         {
-            CenterName = centerName;
+            this.CenterName = centerName;
+            this.Driver = driver;
             _Shipments = new Shipment?[20];
         }
 

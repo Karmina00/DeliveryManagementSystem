@@ -53,7 +53,18 @@ namespace DeliveryManagementSystem
                 return DeliveryFee + (Weight * 5) + CustomsFee;
             }
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Destination Country: {DestinationCountry}");
+            Console.WriteLine($"Customs Fee: {CustomsFee}");
 
+        }
+        public virtual string GenerateCustomsReport()
+        {
+            return $"Customs Report - Country: {DestinationCountry}, Customs Fee: {CustomsFee}";
+        }
 
+       
     }
 }

@@ -37,6 +37,11 @@ namespace DeliveryManagementSystem
                 return DeliveryFee + (Weight * 5) + extraFee;
             }
         }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee: {ExtraFee}");
+        }
 
     }
 }

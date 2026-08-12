@@ -7,7 +7,6 @@ namespace DeliveryManagementSystem
 {
     internal class StandardShipment : Shipment
     {
-        private decimal ExtraFee;
         public StandardShipment(
             string trackingCode,
             string description,
@@ -18,6 +17,10 @@ namespace DeliveryManagementSystem
                   deliveryFee, destination)
         {
 
+        }
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
         }
        
     }
