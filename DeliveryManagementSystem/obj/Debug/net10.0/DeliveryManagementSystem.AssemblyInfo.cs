@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DeliveryManagementSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4cf25db62b127c28cbd922a1f225c1132bb2314b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8f9129f04112686af0deb7f6e3cdaba4c843e53d")]
 [assembly: System.Reflection.AssemblyProductAttribute("DeliveryManagementSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DeliveryManagementSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

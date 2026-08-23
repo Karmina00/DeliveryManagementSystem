@@ -5,13 +5,15 @@ using System.Text;
 
 namespace DeliveryManagementSystem
 {
-    internal class Shipment
+    internal partial class Shipment
     {
         private string _TrackingCode;
         private string _Description;
         private decimal _Weight;
         private decimal _DeliveryFee;
         private DeliveryAddress _Destination;
+        public static int TotalShipmentsCreated;
+
 
         public Shipment(string trackingCode, string description,
             decimal weight, decimal deliveryFee, DeliveryAddress destination)
@@ -21,7 +23,19 @@ namespace DeliveryManagementSystem
             this._Weight = weight;
             this._DeliveryFee = deliveryFee;
             this._Destination = destination;
+            TotalShipmentsCreated++;
         }
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
+        }
+
+         public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
+
 
         public string TrackingCode
         {
@@ -131,8 +145,31 @@ namespace DeliveryManagementSystem
             {
                 this.Weight = newWeight + extraPackingWeight;
             }
+        }
 
+            public Shipment CopyShipment()
+        {
+            return new Shipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination);
 
         }
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
+        public Shipment DeepCopy()
+        {
+            Shipment newShipment = (Shipment)this.MemberwiseClone();
+
+            newShipment.Destination = new DeliveryAddress(this.Destination.city, this.Destination.street, this.Destination.buildingNumber);
+            return newShipment;
+        }
+        partial void OnTrackingStatusChanged(string newStatus)
+        {
+            Console.WriteLine(
+                $"Tracking status changed to: {newStatus}"
+            );
+        }
+
     }
+    
 }
